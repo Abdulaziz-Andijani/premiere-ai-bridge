@@ -1,0 +1,13 @@
+{
+  "name": "premiere-ai-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-only bridge between the Premiere AI Bridge UXP panel and a small audio-cue analyzer. No network calls, no telemetry.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

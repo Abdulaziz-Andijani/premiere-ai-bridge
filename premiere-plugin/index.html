@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+
+    <div id="statusBar" class="status status-idle">Connecting to local bridge…</div>
+
+    <section class="panel-section">
+      <div class="row space-between">
+        <h2>1. Seed lyric graphic</h2>
+        <button id="btnInspect" class="btn-ghost btn-small" title="Log the selected clip's components to the console, to confirm the Source Text field">Inspect selected clip</button>
+      </div>
+      <p class="hint">
+        Create one plain text graphic in Premiere (Type tool), select it, then click below.
+        Every lyric line gets created by cloning this one clip — style it however you like.
+      </p>
+      <div class="row">
+        <button id="btnUseSelected" class="btn-primary">Use selected clip as seed</button>
+        <span id="seedStatus" class="pill pill-empty">No seed set</span>
+      </div>
+    </section>
+
+    <section class="panel-section">
+      <div class="row space-between">
+        <h2>2. Range</h2>
+        <button id="btnRefreshRange" class="btn-ghost btn-small">Refresh</button>
+      </div>
+      <div id="rangeDisplay" class="range-display">Set In/Out points on the timeline, then Refresh.</div>
+    </section>
+
+    <section class="panel-section">
+      <h2>3. Analyze In/Out audio</h2>
+      <button id="btnAnalyze" class="btn-primary btn-wide">Analyze In/Out audio</button>
+      <div id="analyzeStatus" class="hint"></div>
+    </section>
+
+    <section class="panel-section">
+      <h2>4. Lyrics</h2>
+      <textarea id="lyricsInput" rows="6" placeholder="Paste the full lyric lines here, one line per phrase segment…"></textarea>
+    </section>
+
+    <section class="panel-section">
+      <div class="row space-between">
+        <h2>5. Review lyric segments</h2>
+        <span id="segmentCountWarning" class="pill pill-warning" style="display:none;"></span>
+      </div>
+      <div id="segmentsList" class="segments-list">
+        <div class="empty-hint">Run Analyze first — segments will appear here matched to detected cues.</div>
+      </div>
+    </section>
+
+    <section class="panel-section">
+      <div class="row space-between">
+        <h2>Target track</h2>
+        <span id="targetTrackDisplay" class="pill pill-info">V—</span>
+      </div>
+    </section>
+
+    <section class="panel-section">
+      <button id="btnCreate" class="btn-primary btn-wide" disabled>Create text elements</button>
+    </section>
+
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
